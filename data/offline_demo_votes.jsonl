@@ -1,0 +1,10 @@
+{"question_id": "d1", "model_a": "alpaca-13b", "model_b": "gpt-3.5", "answer_a": "Paris.", "answer_b": "The capital of France is Paris, a major European city.", "winner": "model_b"}
+{"question_id": "d2", "model_a": "gpt-3.5", "model_b": "vicuna-13b", "answer_a": "2 + 2 equals 4, a basic arithmetic fact.", "answer_b": "4", "winner": "model_a"}
+{"question_id": "d3", "model_a": "llama-13b", "model_b": "vicuna-13b", "answer_a": "Photosynthesis converts light into chemical energy in plants.", "answer_b": "Plants make food.", "winner": "model_a"}
+{"question_id": "d4", "model_a": "alpaca-13b", "model_b": "llama-13b", "answer_a": "It rains.", "answer_b": "Rain forms when water vapor condenses and falls as droplets.", "winner": "model_b"}
+{"question_id": "d5", "model_a": "vicuna-13b", "model_b": "gpt-3.5", "answer_a": "The mitochondria is the powerhouse of the cell, producing ATP.", "answer_b": "Cell part.", "winner": "model_a"}
+{"question_id": "d6", "model_a": "gpt-3.5", "model_b": "alpaca-13b", "answer_a": "Sorting compares and orders elements; mergesort is O(n log n).", "answer_b": "Use sort.", "winner": "model_a"}
+{"question_id": "d7", "model_a": "llama-13b", "model_b": "gpt-3.5", "answer_a": "Yes.", "answer_b": "Yes, recursion is when a function calls itself with a base case.", "winner": "model_b"}
+{"question_id": "d8", "model_a": "vicuna-13b", "model_b": "llama-13b", "answer_a": "HTTP is a protocol for transferring web documents over the internet.", "answer_b": "Web thing.", "winner": "model_a"}
+{"question_id": "d9", "model_a": "alpaca-13b", "model_b": "vicuna-13b", "answer_a": "Equally vague answers here.", "answer_b": "Equally vague answers there.", "winner": "tie"}
+{"question_id": "d10", "model_a": "gpt-3.5", "model_b": "llama-13b", "answer_a": "Both responses miss the point entirely.", "answer_b": "Neither response is correct really.", "winner": "tie"}

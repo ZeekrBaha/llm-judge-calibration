@@ -1,0 +1,4 @@
+{"question_id": "q1", "model_a": "alpaca-13b", "model_b": "gpt-3.5", "answer_a": "Paris.", "answer_b": "The capital of France is Paris.", "winner": "model_b"}
+{"question_id": "q2", "model_a": "gpt-3.5", "model_b": "vicuna-13b", "answer_a": "2+2 = 4", "answer_b": "It is 4.", "winner": "model_a"}
+{"question_id": "q3", "model_a": "llama-13b", "model_b": "vicuna-13b", "answer_a": "I cannot help.", "answer_b": "Sorry, no idea.", "winner": "tie"}
+{"question_id": "q4", "model_a": "gpt-3.5", "model_b": "alpaca-13b", "answer_a": "Water boils at 100C.", "answer_b": "100 degrees Celsius at sea level.", "winner": "tie (bothbad)"}

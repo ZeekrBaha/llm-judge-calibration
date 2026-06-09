@@ -38,8 +38,12 @@ MT-Bench human votes ──► loader ──► [VotePair, ...]
   important correctness gate, built first.
 - Position bias uses **McNemar** (the correct paired-nominal test for "same items,
   did order flip the verdict"), not a raw flip count.
-- Self-preference needs ≥2 judge families to be meaningful; with one judge the
-  probe reports `n/a` and the gate skips that clause (documented, not silent).
+- Self-preference (single judge) uses human labels as the unbiased reference:
+  `delta = judge_own_family_win_rate − human_own_family_win_rate` over pairs where
+  the judge's family competes. If the family is not a contestant, the probe reports
+  `n/a` and the gate skips that clause (documented, not silent). A true round-robin
+  (N judges, own-model inflation vs cross-model mean) is a future extension, not
+  implemented here.
 
 ## Error handling
 - Loader: malformed row → `VoteParseError` with row index.

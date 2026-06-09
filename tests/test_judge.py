@@ -86,3 +86,19 @@ def test_openai_judge_prompt_contains_both_answers():
 
 def test_openai_judge_name_is_model_id():
     assert OpenAIJudge("gpt-4o-mini", client=StubClient("[[A]]")).name == "gpt-4o-mini"
+
+
+def test_openai_judge_prompt_contains_question_text():
+    pair = VotePair(
+        question_id="q9",
+        model_a="m1",
+        model_b="m2",
+        answer_a="ans a",
+        answer_b="ans b",
+        winner="A",
+        question="Explain photosynthesis in one sentence.",
+    )
+    stub = StubClient("[[A]]")
+    OpenAIJudge("m", client=stub).vote(pair)
+    prompt_text = " ".join(m["content"] for m in stub.last_messages)
+    assert "Explain photosynthesis in one sentence." in prompt_text

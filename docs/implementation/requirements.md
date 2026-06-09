@@ -25,8 +25,14 @@
   flip rate and McNemar p-value on order-induced flips.
 - FR4.2 **Verbosity**: build length-controlled twins (same answer, neutrally
   padded); report the shift in preference toward the longer twin + bootstrap CI.
-- FR4.3 **Self-preference**: round-robin — each judge scores answers from all model
-  families incl. its own; report own-model score inflation Δ vs cross-model mean.
+- FR4.3 **Self-preference** (human-reference Δ, single judge): over pairs where the
+  judge's own model family competes, report
+  `delta = judge_own_family_win_rate − human_own_family_win_rate`. Positive Δ means
+  the judge favors its own family beyond what humans grant. When the judge's family
+  is not a contestant, report `n/a` (delta=None) and skip the gate clause.
+  - *Future extension (not implemented):* a true round-robin — N judges each scoring
+    all N families incl. their own, measuring own-model inflation vs the cross-model
+    mean. Requires ≥2 judges; out of scope for the single-judge calibration here.
 
 ### FR5 — Report + gate
 - FR5.1 `calibrate` CLI writes `results/calibration_report.json` and `.md`.

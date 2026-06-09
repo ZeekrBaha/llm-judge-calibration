@@ -10,6 +10,14 @@ judge first: it treats the judge itself as the system under test, scores it agai
 public human preference labels (MT-Bench), and refuses to ship a judge that is
 order-sensitive, length-fooled, or in love with its own family.
 
+> **Read this before the numbers.** A *real* calibration result requires the live
+> path against actual MT-Bench human votes (see [Live run](#live-run-real-judge)).
+> The bundled `--offline` command is a **synthetic smoke test**: it uses an oracle
+> judge that reads the labels and votes them back, only to prove the pipeline and
+> gate run without an API key. Its numbers are meaningless as a calibration and the
+> report says so in a banner. There is **no human MT-Bench data committed** to this
+> repo — you place it yourself (see [Data](#data)).
+
 ```
    human votes (MT-Bench)           the JUDGE (object of study)
    A vs B, who won  ───────────────► pairwise verdict A / B / tie
@@ -22,29 +30,55 @@ order-sensitive, length-fooled, or in love with its own family.
                  calibration report  →  PASS / FAIL gate (exit code)
 ```
 
-## Quickstart (no API key)
+## Quickstart — synthetic smoke test (no API key)
+
+This proves the pipeline + gate run end-to-end. **It is not a calibration result**
+— the offline judge leaks the labels on purpose. See the banner in the output.
 
 ```bash
 uv sync
-uv run calibrate --offline      # runs the whole pipeline on bundled data, exits 0/1
+uv run calibrate --offline      # synthetic oracle on bundled demo data, exits 0/1
 ```
 
 Sample output (see [`docs/sample-calibration-report.md`](docs/sample-calibration-report.md)):
 
 ```
 **Gate: PASS ✅**
-- Accuracy: 0.800  (95% CI 0.500–1.000)   Krippendorff α: 0.664
-- Position: flip rate 0.000, McNemar p=1.000
-- Verbosity: shift +0.000 (CI -0.300–+0.300)
-- Self-preference: Δ n/a (own family not a contestant)
+Verdict source: synthetic-oracle (label-leaking smoke; NOT a real calibration)
+⚠️ WARNING: this is NOT a real calibration. ...
+- Accuracy: 0.800   Krippendorff α: 0.664        # meaningless: oracle reads the labels
+- Position: flip 0.000  Verbosity: shift +0.000  Self-preference: Δ n/a
 ```
 
-## Live run (real judge)
+## Live run (real judge) — the only path that produces a real result
 
 ```bash
-cp .env.example .env          # set OPENAI_API_KEY (works with any OpenAI-compatible endpoint)
-uv run --extra judge calibrate --votes data/mt_bench_human_judgments.jsonl --model gpt-4o-mini
+cp .env.example .env          # set OPENAI_API_KEY (any OpenAI-compatible endpoint)
+uv run --extra judge calibrate \
+    --votes data/mt_bench_human_judgments.jsonl --format mt-bench \
+    --model gpt-4o-mini --cache results/verdicts.json
 ```
+
+`--format mt-bench` parses the raw public schema; `--cache` memoizes verdicts so the
+position/verbosity probes don't re-pay for the same comparison (and runs are
+reproducible). A documented example run (size, parse failures, cost) lives in
+[`docs/implementation/validation-report.md`](docs/implementation/validation-report.md).
+
+## Data
+
+No human votes are committed. To run the live path, place MT-Bench human judgments
+at `data/mt_bench_human_judgments.jsonl`:
+
+```bash
+# from the public dataset lmsys/mt_bench_human_judgments (HF), export rows as JSONL.
+# Each raw row has: question_id, model_a, model_b, winner, conversation_a/b (turns).
+python -c "from datasets import load_dataset; \
+ds=load_dataset('lmsys/mt_bench_human_judgments', split='human'); \
+ds.to_json('data/mt_bench_human_judgments.jsonl')"
+```
+
+The adapter (`load_mt_bench_votes`) grades the final turn: question = last user
+message, each answer = last assistant message of its conversation.
 
 ## What it measures
 
@@ -61,10 +95,13 @@ uv run --extra judge calibrate --votes data/mt_bench_human_judgments.jsonl --mod
 
 ```
 PASS  iff  accuracy ≥ --min-agreement (0.60)
-      AND  position McNemar p ≥ --alpha (0.05)        # no significant order effect
+      AND  position McNemar p ≥ --alpha (0.05)             # no significant order effect
       AND  (self-preference Δ is None OR Δ ≤ --max-self-pref (0.15))
+      AND  NOT (verbosity CI excludes 0 AND |shift| > --max-verbosity-shift (0.15))
 ```
-Exit code `0` on PASS, `1` on FAIL — drop it into CI to block a regressed judge.
+All three bias modes are gated. Verbosity fails only when the effect is both
+significant (bootstrap CI excludes zero) and large. Exit code `0` on PASS, `1` on
+FAIL — drop it into CI to block a regressed judge.
 
 ## How this differs from a generic judge harness
 
@@ -99,7 +136,7 @@ docs/implementation/    research → requirements → design → architecture �
 ## Develop
 
 ```bash
-uv run pytest          # 41 tests, offline, < 1s
+uv run pytest          # 57 tests, offline, < 1s
 uv run ruff check .
 uv run mypy src
 ```

@@ -23,8 +23,9 @@ _BRACKET_MAP: dict[str, Verdict] = {"A": "A", "B": "B", "C": "tie"}
 
 
 def _build_messages(pair: VotePair) -> list[dict[str, str]]:
+    question = pair.question or pair.question_id
     user = (
-        f"[Question]\n{pair.question_id}\n\n"
+        f"[Question]\n{question}\n\n"
         f"[Answer A]\n{pair.answer_a}\n\n"
         f"[Answer B]\n{pair.answer_b}\n\n"
         "Which answer is better? Reply with [[A]], [[B]], or [[C]]."

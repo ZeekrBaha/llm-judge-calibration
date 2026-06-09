@@ -2,6 +2,10 @@
 
 **Gate: PASS ✅**
 
+Verdict source: `synthetic-oracle (label-leaking smoke; NOT a real calibration)`
+
+> ⚠️ **WARNING: this is NOT a real calibration.** The offline run uses a synthetic oracle judge that reads the human labels and votes them back, purely to smoke-test the pipeline and gate. The numbers below are meaningless as a measure of any real judge. Run the live path against actual MT-Bench votes for a real result.
+
 ## Agreement with humans
 - Judge model: `offline-demo`
 - Pairs: 10
@@ -18,3 +22,4 @@
 - agreement_ok: ok
 - position_ok: ok
 - self_preference_ok: ok
+- verbosity_ok: ok

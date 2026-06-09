@@ -8,8 +8,12 @@ Defined before coding. Commands run from repo root.
 | Unit + integration | `uv run pytest -q` | all green, no network |
 | Lint | `uv run ruff check .` | clean |
 | Types | `uv run mypy src` | clean (strict) |
-| Offline gate demo | `uv run calibrate --offline` | exit 0, report written |
+| Offline smoke demo | `uv run calibrate --offline` | exit 0, synthetic banner, report written |
 | Failure path | engineered-biased fixture | `calibrate` exits 1 (covered by test) |
+
+Gate clauses (all in `report.calibrate.gate`): agreement ≥ min, position McNemar
+p ≥ alpha, self-preference Δ ≤ max (or n/a), and verbosity not (significant AND
+large). All four are unit-tested for both PASS and FAIL.
 
 ## Statistical correctness (the critical gate)
 - Krippendorff α, McNemar, bootstrap CI each validated against a **textbook

@@ -20,6 +20,21 @@ def test_normalizes_winner_to_verdict():
     assert pairs[1].winner == "A"  # raw "model_a"
 
 
+def test_question_defaults_to_empty_when_absent():
+    # the legacy fixture rows carry no "question" field
+    assert load_votes(FIXTURE)[0].question == ""
+
+
+def test_question_is_parsed_when_present(tmp_path):
+    f = tmp_path / "q.jsonl"
+    f.write_text(
+        '{"question_id": "q1", "question": "What is the capital of France?", '
+        '"model_a": "x", "model_b": "y", "answer_a": "a", "answer_b": "b", '
+        '"winner": "model_a"}\n'
+    )
+    assert load_votes(f)[0].question == "What is the capital of France?"
+
+
 def test_ties_are_preserved():
     pairs = load_votes(FIXTURE)
     # both "tie" and "tie (bothbad)" collapse to the single 'tie' verdict

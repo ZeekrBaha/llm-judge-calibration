@@ -1,0 +1,49 @@
+[project]
+name = "llm-judge-calibration"
+version = "0.1.0"
+description = "Calibrate an LLM pairwise judge against MT-Bench human votes and quantify position, verbosity, and self-preference bias with significance tests."
+readme = "README.md"
+authors = [
+    { name = "ZeekrBaha", email = "baha.sadyr.i@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+]
+
+[project.optional-dependencies]
+# Live judging needs an OpenAI-compatible client. Offline tests/fixtures do not.
+judge = [
+    "openai>=1.40",
+]
+
+[project.scripts]
+calibrate = "llm_judge_calibration.report.calibrate:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.10,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets — never commit
+.env
+
+# Local caches / tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Live judge run outputs (fixtures + committed reports are tracked explicitly)
+results/*.json
+results/*.md
+!results/.gitkeep

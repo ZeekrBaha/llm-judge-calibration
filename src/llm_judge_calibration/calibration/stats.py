@@ -106,7 +106,7 @@ def mcnemar_test(b: int, c: int) -> tuple[float, float]:
 
 
 def bootstrap_ci(
-    values: Sequence[float],
+    values: Sequence[float] | np.ndarray,
     statistic: Callable[[np.ndarray], float],
     *,
     n: int = 2000,

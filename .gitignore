@@ -20,6 +20,7 @@ wheels/
 # Live judge run outputs (fixtures + committed reports are tracked explicitly)
 results/*.json
 results/*.md
+results/*.log
 !results/.gitkeep
 
 # Downloaded human votes — fetch/place yourself (README). Synthetic demo stays tracked.

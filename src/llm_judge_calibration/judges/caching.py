@@ -2,8 +2,9 @@
 
 Position and bias probes re-judge each pair in multiple forms (swapped order,
 padded twins), which multiplies live API calls. CachingJudge keys each verdict on
-(model, question_id, answer_a, answer_b) — answer order included, so a swapped
-pair is a distinct key — making live runs cheaper and reproducible.
+(model, question_id, question, model_a, model_b, answer_a, answer_b) — answer order
+and the question text included, so swapped pairs and same-id/different-question
+pairs are distinct keys — making live runs cheaper and reproducible.
 """
 from __future__ import annotations
 
@@ -26,7 +27,15 @@ class CachingJudge:
 
     def _key(self, pair: VotePair) -> str:
         return json.dumps(
-            [self._inner.name, pair.question_id, pair.answer_a, pair.answer_b],
+            [
+                self._inner.name,
+                pair.question_id,
+                pair.question,
+                pair.model_a,
+                pair.model_b,
+                pair.answer_a,
+                pair.answer_b,
+            ],
             ensure_ascii=False,
         )
 

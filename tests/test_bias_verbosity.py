@@ -28,3 +28,16 @@ def test_position_only_judge_does_not_register_as_verbosity_bias():
     res = verbosity_bias(judge, _pairs(60), rng=np.random.default_rng(0))
     assert abs(res["shift"]) < 0.2  # padded side is randomized -> ~no net shift
     assert res["shift_ci"][0] <= 0.0 <= res["shift_ci"][1]  # CI includes 0
+
+
+def test_probe_pairs_carry_the_original_question():
+    seen: list[str] = []
+
+    def record(p):
+        seen.append(p.question)
+        return "A"
+
+    judge = FakeJudge(record, name="rec")
+    pairs = [VotePair("q1", "m1", "m2", "Base answer.", "", "A", question="Real task here?")]
+    verbosity_bias(judge, pairs, rng=np.random.default_rng(0))
+    assert seen and all(q == "Real task here?" for q in seen)

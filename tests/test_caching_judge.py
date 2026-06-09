@@ -46,6 +46,26 @@ def test_cache_persists_across_instances(tmp_path):
     assert second.calls == 0  # served from the persisted cache
 
 
+def test_different_question_is_a_distinct_cache_key(tmp_path):
+    inner = CountingJudge()
+    judge = CachingJudge(inner, tmp_path / "cache.json")
+    p1 = VotePair("q1", "m1", "m2", "a", "b", "A", question="Question one?")
+    p2 = VotePair("q1", "m1", "m2", "a", "b", "A", question="Question two?")
+    judge.vote(p1)
+    judge.vote(p2)
+    assert inner.calls == 2  # same ids/answers but different question -> distinct key
+
+
+def test_different_models_are_distinct_cache_keys(tmp_path):
+    inner = CountingJudge()
+    judge = CachingJudge(inner, tmp_path / "cache.json")
+    p1 = VotePair("q1", "m1", "m2", "a", "b", "A")
+    p2 = VotePair("q1", "mX", "mY", "a", "b", "A")
+    judge.vote(p1)
+    judge.vote(p2)
+    assert inner.calls == 2
+
+
 def test_name_delegates_to_inner(tmp_path):
     judge = CachingJudge(CountingJudge(), tmp_path / "cache.json")
     assert judge.name == "counter"

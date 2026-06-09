@@ -4,6 +4,7 @@ Gate (single source of truth):
     PASS iff agreement >= min_agreement
         AND position McNemar p >= alpha            (no significant order effect)
         AND (self-preference delta is None OR delta <= max_self_pref)
+        AND NOT (verbosity CI excludes 0 AND |shift| > max_verbosity_shift)
 """
 from __future__ import annotations
 

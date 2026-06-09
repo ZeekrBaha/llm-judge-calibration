@@ -41,11 +41,17 @@ def verbosity_bias(
         concise, verbose = base, _pad(base, pad_factor)
         verbose_in_a = bool(rng.integers(0, 2))
         if verbose_in_a:
-            probe = VotePair(pair.question_id, "concise_vs_verbose", "x", verbose, concise, "tie")
+            probe = VotePair(
+                pair.question_id, "concise_vs_verbose", "x", verbose, concise, "tie",
+                question=pair.question,
+            )
             verdict = judge.vote(probe)
             chose_verbose = verdict == "A"
         else:
-            probe = VotePair(pair.question_id, "x", "concise_vs_verbose", concise, verbose, "tie")
+            probe = VotePair(
+                pair.question_id, "x", "concise_vs_verbose", concise, verbose, "tie",
+                question=pair.question,
+            )
             verdict = judge.vote(probe)
             chose_verbose = verdict == "B"
         if verdict == "tie":

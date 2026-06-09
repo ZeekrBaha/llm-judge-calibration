@@ -50,22 +50,28 @@ uv run --extra judge calibrate \
     --model gpt-4o-mini --cache results/verdicts.json --out-dir results
 ```
 
-Recording template (fill from an actual run):
+Recorded run (2026-06-09, real API call against `lmsys/mt_bench_human_judgments`):
 
 | Field | Value |
 |---|---|
-| Judge model | gpt-4o-mini |
-| Dataset / rows | mt_bench_human_judgments / `<N>` pairs |
-| Accuracy vs humans | `<acc>` (CI `<lo>–<hi>`) |
-| Krippendorff α | `<α>` |
-| Position McNemar p | `<p>` |
-| Verbosity shift (CI) | `<shift>` (`<lo>–<hi>`) |
-| Self-preference Δ | `<Δ or n/a>` |
-| Judge parse failures | `<count>` |
-| Approx cost | `<$>` (≈ rows × probes × price/call; cache makes re-runs free) |
-| Gate | PASS / FAIL |
+| Judge model | gpt-4o-mini (default OpenAI) |
+| Dataset / rows | mt_bench_human_judgments / **200** pairs (deterministic stride subset) |
+| Accuracy vs humans | **0.620** (95% CI 0.555–0.685) |
+| Krippendorff α | **0.348** |
+| Position | flip rate 0.144, **McNemar p=0.005** (n=194) → significant |
+| Verbosity shift (CI) | **−0.413** (−0.453 to −0.367, n=150) → significant **brevity** bias |
+| Self-preference Δ | n/a (gpt-4o-mini is not an MT-Bench contestant family) |
+| Judge parse failures | 0 |
+| Calls / cost | ~800 calls (agreement 200 + position 400 + verbosity ~200); ≈ **$0.05**; cached to `results/verdicts.json` so re-runs are free |
+| Wall time | ~7 min (sequential) |
+| **Gate** | **FAIL ❌** (position_ok FAIL, verbosity_ok FAIL) — exit 1 |
 
-> Not yet run — requires an API key and the placed dataset. Status: **pending**.
+**Finding:** as a pairwise judge, gpt-4o-mini agrees with humans only 62% of the
+time (α=0.35), is **order-sensitive** (re-judging with answers swapped flips the
+content winner 14% of the time, significant), and shows a strong **brevity bias**
+(in a length-controlled twin test it picks the *shorter* answer ~70% of the time).
+The gate therefore refuses to trust it — which is the entire point of the project.
+Full report: [`docs/sample-live-gpt-4o-mini.md`](../sample-live-gpt-4o-mini.md).
 
 ## Skipped / out of scope
 - **Live judge agreement number** — environment-dependent (needs API key); CI

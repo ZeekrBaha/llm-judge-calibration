@@ -64,6 +64,24 @@ position/verbosity probes don't re-pay for the same comparison (and runs are
 reproducible). A documented example run (size, parse failures, cost) lives in
 [`docs/implementation/validation-report.md`](docs/implementation/validation-report.md).
 
+### Real result — gpt-4o-mini as a judge (200 MT-Bench votes)
+
+Full report: [`docs/sample-live-gpt-4o-mini.md`](docs/sample-live-gpt-4o-mini.md).
+
+```
+**Gate: FAIL ❌**   Verdict source: llm:gpt-4o-mini   (200 pairs, ~$0.05)
+- Accuracy 0.620 (CI 0.555–0.685)   Krippendorff α 0.348
+- Position: flip 0.144, McNemar p=0.005      → FAIL (order-sensitive)
+- Verbosity: shift −0.413 (CI −0.453–−0.367) → FAIL (brevity bias: prefers shorter)
+- Self-preference: Δ n/a (not an MT-Bench contestant)
+```
+
+gpt-4o-mini agrees with humans only **62%** of the time, **flips its content
+choice 14%** of the time when you swap answer order, and in a length-controlled
+test **prefers the shorter answer ~70%** of the time. The gate refuses to trust it
+— exactly the point: most people would have used this judge and reported its
+numbers as ground truth.
+
 ## Data
 
 No human votes are committed. To run the live path, place MT-Bench human judgments

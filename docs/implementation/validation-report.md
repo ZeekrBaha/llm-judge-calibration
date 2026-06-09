@@ -6,21 +6,21 @@ Date: 2026-06-09. Stack: Python 3.12 + uv 0.10.10. All commands from repo root.
 
 | Gate | Command | Result |
 |---|---|---|
-| Unit + integration | `uv run pytest -q` | **57 passed** in ~0.5s, no network |
+| Unit + integration | `uv run pytest -q` | **60 passed** in ~0.5s, no network |
 | Lint | `uv run ruff check .` | **clean** |
 | Types | `uv run mypy src` | **clean** (strict, 17 source files) |
 | Offline smoke demo | `uv run calibrate --offline` | **exit 0**, gate PASS, report written |
 
-## Test inventory (57)
+## Test inventory (60)
 - `test_stats.py` (10) — Cohen κ, Krippendorff α, McNemar, bootstrap CI vs
   hand-computed textbook values (κ=0.40, α=8/13, McNemar p≈0.100).
 - `test_loader.py` (8) — normalization, tie handling, malformed-row errors, question field.
 - `test_mt_bench_adapter.py` (4) — raw MT-Bench schema → VotePair, multi-turn, errors.
 - `test_judge.py` (7) — FakeJudge, OpenAIJudge parsing, tie fallback, prompt content+question.
-- `test_caching_judge.py` (4) — memoize once, order-sensitive key, persistence, name.
+- `test_caching_judge.py` (6) — memoize once, order/question/model-sensitive keys, persistence, name.
 - `test_agreement.py` (6) — accuracy, Bradley-Terry transitivity, report structure.
 - `test_bias_position.py` (2) — biased vs content-based judge; McNemar significance.
-- `test_bias_verbosity.py` (2) — length-preferring vs position-only judge; CI excludes 0.
+- `test_bias_verbosity.py` (3) — length-preferring vs position-only judge; CI excludes 0; probe keeps question.
 - `test_bias_self_pref.py` (2) — self-preferring Δ>0; absent-family → n/a.
 - `test_calibrate.py` (12) — 4-clause gate (incl. verbosity), report blocks, judge_kind,
   synthetic-smoke honesty banner, keyless offline CLI exit 0.

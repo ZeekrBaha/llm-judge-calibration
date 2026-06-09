@@ -154,7 +154,7 @@ docs/implementation/    research → requirements → design → architecture �
 ## Develop
 
 ```bash
-uv run pytest          # 57 tests, offline, < 1s
+uv run pytest          # 60 tests, offline, < 1s
 uv run ruff check .
 uv run mypy src
 ```
